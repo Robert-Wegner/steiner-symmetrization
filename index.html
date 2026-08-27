@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A small, interactive view of Steiner symmetrization." />
+    <title>Steiner, in the plane</title>
+    <style>
+      :root { --ink:#161616; --paper:#eeece6; --panel:#f8f7f3; --line:#c9c6bd; --accent:#b12f20; }
+      * { box-sizing:border-box; }
+      body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink); font:14px/1.45 Georgia, 'Times New Roman', serif; }
+      main { width:min(1120px, calc(100% - 40px)); margin:0 auto; padding:28px 0 36px; }
+      .masthead { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--ink); padding-bottom:10px; margin-bottom:22px; }
+      .masthead p { margin:0; font:11px/1.2 Arial, sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+      .masthead span { color:#5e5b54; font-style:italic; }
+      .workspace { display:grid; grid-template-columns:minmax(0, 1fr) 250px; gap:26px; align-items:start; }
+      .canvas-wrap { position:relative; background:var(--panel); border:1px solid var(--ink); aspect-ratio:1 / 1; min-height:360px; }
+      canvas { display:block; width:100%; height:100%; cursor:crosshair; }
+      .canvas-note { position:absolute; left:12px; bottom:10px; margin:0; font:11px Arial,sans-serif; color:#716e66; pointer-events:none; }
+      aside { padding-top:1px; }
+      h1 { font-size:19px; font-weight:normal; margin:0 0 10px; }
+      h2 { font:11px/1.2 Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; margin:27px 0 7px; }
+      p { margin:0 0 10px; }
+      .controls { border-top:1px solid var(--ink); }
+      .control-row { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; border-bottom:1px solid var(--line); padding:8px 0; }
+      button { appearance:none; border:1px solid var(--ink); background:transparent; color:var(--ink); padding:6px 8px; font:11px Arial,sans-serif; letter-spacing:.04em; cursor:pointer; }
+      button:hover, button:focus-visible { background:var(--ink); color:var(--panel); outline:none; }
+      button.primary { background:var(--ink); color:var(--panel); }
+      button.primary:hover, button.primary:focus-visible { background:var(--accent); border-color:var(--accent); }
+      label { display:flex; gap:7px; align-items:center; font:12px Arial,sans-serif; }
+      input { accent-color:var(--accent); }
+      .keys { color:#5e5b54; font-size:12px; }
+      kbd { font:10px Arial,sans-serif; border:1px solid #aaa69e; padding:1px 3px; }
+      @media (max-width:760px) { main { width:min(100% - 28px, 620px); padding-top:18px; } .workspace { grid-template-columns:1fr; gap:18px; } aside { display:grid; grid-template-columns:1fr 1fr; column-gap:22px; } aside > :first-child, .controls { grid-column:1 / -1; } h2 { margin-top:14px; } .canvas-wrap { min-height:0; } }
+      @media (max-width:440px) { aside { display:block; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="masthead"><p>Steiner symmetrization</p><p id="status">draw a closed shape</p></header>
+      <section class="workspace" aria-label="Steiner symmetrization explorer">
+        <div class="canvas-wrap">
+          <canvas id="canvas" aria-label="Drawing area for a polygon"></canvas>
+          <p class="canvas-note">Click to place vertices. Close the form when ready.</p>
+        </div>
+        <aside>
+          <div>
+            <h1>Steiner symmetrization</h1>
+            <p>For each vertical line, the shape’s slice is moved so its midpoint lies on the horizontal axis. Its slice lengths—and therefore its area—stay unchanged, while the form becomes more balanced about that axis.</p>
+          </div>
+          <div class="controls" aria-label="Controls">
+            <div class="control-row"><span>Shape</span><button id="close" class="primary">Close shape</button></div>
+            <div class="control-row"><span>Symmetrize</span><button id="symmetrize">Apply</button></div>
+            <div class="control-row"><span>Turn</span><span><button id="turnLeft" aria-label="Turn left">−</button> <button id="turnRight" aria-label="Turn right">+</button></span></div>
+            <div class="control-row"><span>Repeat</span><label><input id="repeat" type="checkbox" /> slowly</label></div>
+            <div class="control-row"><span>Show outline</span><label><input id="outline" type="checkbox" checked /></label></div>
+            <div class="control-row"><span>Start over</span><button id="reset">Clear</button></div>
+          </div>
+          <div>
+            <h2>How to use it</h2>
+            <p>Place at least three points, then close the shape. Rotate it before applying the operation to choose a different direction. Repeating a small turn and symmetrization gives a sense of how the shape settles.</p>
+            <p class="keys">Keys: <kbd>Enter</kbd> close · <kbd>S</kbd> apply · <kbd>A</kbd>/<kbd>D</kbd> turn · <kbd>F</kbd> repeat · <kbd>C</kbd> clear</p>
+            <h2>Open problem</h2>
+            <p>Can every polygon be turned into a convex polygon by finitely many Steiner symmetrizations?</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
